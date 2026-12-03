@@ -1,31 +1,43 @@
 # Copy to <repo>/.github/dependabot.yml (Nuxt apps: use dependabot-nuxt.yml instead).
-# Security updates only: `open-pull-requests-limit: 0` turns version updates off, and security
-# updates ignore it (fixed limit of 10). `schedule` applies to version updates only.
-# `directory` is the folder holding package.json and the lockfile, usually the root.
-# Drop the npm block for repos without package.json.
+# Updates: npm weekly (Monday), minor and patch in one PR, majors alone; Actions monthly in one PR.
+# Security updates are immediate. Dependabot skips pnpm-workspace.yaml `overrides`: check by hand.
 version: 2
 updates:
   - package-ecosystem: github-actions
     directory: /
     schedule:
-      interval: weekly
-    open-pull-requests-limit: 0
+      interval: monthly
+    cooldown:
+      default-days: 3
+    open-pull-requests-limit: 3
     groups:
       github-actions-security:
         applies-to: security-updates
         patterns: ['*']
         update-types: [minor, patch]
+      github-actions-version:
+        applies-to: version-updates
+        patterns: ['*']
     commit-message:
       prefix: 'chore(deps)'
 
+  # `directory` is the folder holding package.json and the lockfile, usually the root.
+  # Drop this block for repos without package.json.
   - package-ecosystem: npm
     directory: /
     schedule:
       interval: weekly
-    open-pull-requests-limit: 0
+      day: monday
+    cooldown:
+      default-days: 3 # matches pnpm `minimumReleaseAge: 4320`
+    open-pull-requests-limit: 5
     groups:
       npm-security:
         applies-to: security-updates
+        patterns: ['*']
+        update-types: [minor, patch]
+      npm-minor-patch:
+        applies-to: version-updates
         patterns: ['*']
         update-types: [minor, patch]
     commit-message:

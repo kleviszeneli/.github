@@ -14,4 +14,4 @@ jobs:
     # The called workflow can use only what is granted here; a private repo's default leaves pull-requests at none.
     permissions:
       pull-requests: read
-    uses: kleviszeneli/.github/.github/workflows/pr-title.yml@main
+    uses: kleviszeneli/.github/.github/workflows/pr-title.yml@ac2fcea189c506f5645fe21c8a4fec3db11c00cf # main 2026-11-10

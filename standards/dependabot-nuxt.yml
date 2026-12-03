@@ -1,31 +1,37 @@
-# Copy to <repo>/.github/dependabot.yml for a Nuxt app. Same as dependabot.yml, plus family
-# groups so related packages move together in one security PR.
-# Security updates only: `open-pull-requests-limit: 0` turns version updates off, and security
-# updates ignore it (fixed limit of 10). `schedule` applies to version updates only.
-# `directory` is the folder holding package.json and the lockfile: the repo root, not Nuxt's
-# `app/` source folder.
-# A dependency joins the FIRST group it matches: keep the families above the `*` catch-all.
-# A group that matches nothing in a repo is harmless; add or drop families per repo.
+# Copy to <repo>/.github/dependabot.yml for a Nuxt app; family groups keep security fixes together.
+# Updates: npm weekly (Monday), minor and patch in one PR, majors alone; Actions monthly in one PR.
+# Security updates are immediate. Dependabot skips pnpm-workspace.yaml `overrides`: check by hand.
 version: 2
 updates:
   - package-ecosystem: github-actions
     directory: /
     schedule:
-      interval: weekly
-    open-pull-requests-limit: 0
+      interval: monthly
+    cooldown:
+      default-days: 3
+    open-pull-requests-limit: 3
     groups:
       github-actions-security:
         applies-to: security-updates
         patterns: ['*']
         update-types: [minor, patch]
+      github-actions-version:
+        applies-to: version-updates
+        patterns: ['*']
     commit-message:
       prefix: 'chore(deps)'
 
+  # `directory` is the folder holding package.json and the lockfile: the repo root, not `app/`.
+  # A dependency joins the FIRST group it matches: keep the families above the `*` catch-all.
+  # A group that matches nothing in a repo is harmless; add or drop families per repo.
   - package-ecosystem: npm
     directory: /
     schedule:
       interval: weekly
-    open-pull-requests-limit: 0
+      day: monday
+    cooldown:
+      default-days: 3 # matches pnpm `minimumReleaseAge: 4320`
+    open-pull-requests-limit: 5
     groups:
       vitest:
         applies-to: security-updates
@@ -53,6 +59,10 @@ updates:
         update-types: [minor, patch]
       npm-security:
         applies-to: security-updates
+        patterns: ['*']
+        update-types: [minor, patch]
+      npm-minor-patch:
+        applies-to: version-updates
         patterns: ['*']
         update-types: [minor, patch]
     commit-message:
