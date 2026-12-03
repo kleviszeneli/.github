@@ -1,6 +1,6 @@
 # Copy to <repo>/.github/dependabot.yml for a Nuxt app; family groups keep security fixes together.
-# Updates: npm weekly (Monday), minor and patch in one PR, majors alone; Actions monthly in one PR.
-# Security updates are immediate. Dependabot skips pnpm-workspace.yaml `overrides`: check by hand.
+# npm weekly (Monday): minor and patch in one PR; majors one PR each, except that the packages of a
+# monorepo grouped below come together. Actions monthly, security at once; check `overrides` by hand.
 version: 2
 updates:
   - package-ecosystem: github-actions
@@ -61,6 +61,17 @@ updates:
         applies-to: security-updates
         patterns: ['*']
         update-types: [minor, patch]
+      # VueUse is one monorepo with exact version pins between packages: one PR for its majors.
+      vueuse-major:
+        applies-to: version-updates
+        patterns: ['@vueuse/*']
+        update-types: [major]
+      # The tailwindcss monorepo only: typography and forms live in their own repos.
+      tailwind-major:
+        applies-to: version-updates
+        patterns: ['tailwindcss', '@tailwindcss/vite', '@tailwindcss/postcss', '@tailwindcss/node',
+          '@tailwindcss/cli', '@tailwindcss/webpack']
+        update-types: [major]
       npm-minor-patch:
         applies-to: version-updates
         patterns: ['*']

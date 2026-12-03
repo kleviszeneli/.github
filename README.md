@@ -15,8 +15,9 @@ Shared defaults and standards for my repositories.
    `standards/dependabot.yml` to `.github/dependabot.yml` (a Nuxt app copies
    `standards/dependabot-nuxt.yml` instead). Open a PR titled `chore: add repo standards`.
    Version updates: npm weekly (Monday), with minor and patch in one PR and each major alone;
-   Actions monthly, all in one PR. Security updates are immediate. Dependabot skips `overrides` in
-   `pnpm-workspace.yaml`, so check those by hand.
+   Actions monthly, all in one PR. npm majors from one monorepo (`@vueuse/*`, Tailwind) come as one
+   PR. Security updates are immediate. Dependabot skips `overrides` in `pnpm-workspace.yaml`, so
+   check those by hand.
 2. Once the `pr-title / lint` check has run on that PR, run
    `./apply-standards.sh <repo>` (needs `gh` and `jq`), or import `standards/ruleset-main.json`
    by hand.
