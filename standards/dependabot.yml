@@ -36,6 +36,16 @@ updates:
         applies-to: security-updates
         patterns: ['*']
         update-types: [minor, patch]
+      # VueUse is one monorepo with exact version pins between packages: one PR for its majors.
+      vueuse-major:
+        applies-to: version-updates
+        patterns: ['@vueuse/*']
+        update-types: [major]
+      # Tailwind's core packages come from one monorepo: one PR for their majors.
+      tailwind-major:
+        applies-to: version-updates
+        patterns: ['tailwindcss', '@tailwindcss/*']
+        update-types: [major]
       npm-minor-patch:
         applies-to: version-updates
         patterns: ['*']
