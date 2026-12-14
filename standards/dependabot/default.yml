@@ -1,4 +1,4 @@
-# Copy to <repo>/.github/dependabot.yml (Nuxt apps: use dependabot-nuxt.yml instead).
+# Copy to <repo>/.github/dependabot.yml (Nuxt apps: use nuxt.yml instead).
 # npm weekly (Monday): minor and patch in one PR; majors one PR each, except that the packages of a
 # monorepo grouped below come together. Actions monthly, security at once; check `overrides` by hand.
 version: 2
