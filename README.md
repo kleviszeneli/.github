@@ -13,7 +13,7 @@ This repo is public: never put private repo names, client names or secrets in it
 | File | What it does | Who can bypass it |
 | --- | --- | --- |
 | `rulesets/main-protection.json` | Changes to `main` need a PR, squash only, threads resolved. No deletion or force push. | Nobody |
-| `rulesets/main-human-gate.json` | 1 approval, and only an admin can update `main`. Meant to stop apps merging. | Repository admin, PRs only |
+| `rulesets/main-human-gate.json` | 1 approval, not from the PR's author or its last pusher. New commits cancel it. | Repository admin, PRs only |
 | `rulesets/main-checks.json` | CI that must pass. Starts with `pr-title / lint`; add the repo's own checks. | Nobody |
 | `workflows/pr-title-caller.yml` | Calls the shared `pr-title` workflow. | |
 | `dependabot/default.yml`, `dependabot/nuxt.yml` | Dependabot config. Nuxt apps use `nuxt.yml`. | |
@@ -52,9 +52,16 @@ Change the file here first, through a PR. Merging it changes nothing in the othe
 ruleset of the same name in each repo's settings to match. Importing creates a new ruleset, so
 don't import a file again over an existing one.
 
+Don't add **Restrict updates** to `main-human-gate`: it blocks every merge except an admin's bypass,
+even on an approved PR.
+
 When someone else joins a repo, remove the admin bypass from `main-human-gate`.
 
 ## Apps and agents
+
+Agents open PRs through a GitHub App, never with your login. GitHub treats an agent using your login
+as you: it could approve an app's PR or use your admin bypass, and you couldn't approve the PRs it
+opens. Once you approve a PR, anyone with write access can merge it, apps included.
 
 Install apps on chosen private repos only, never on a public one. Give them read and write on
 Contents and Pull requests, and no access to Actions, Workflows, Administration or Secrets. An app
